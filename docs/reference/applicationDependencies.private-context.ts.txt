@@ -1,0 +1,73 @@
+import type { GoogleGenAI } from '@google/genai';
+import type { AuthVerifier } from './auth';
+import type { ConnectionSettings, ConnectionsState } from './routes/connections';
+import type { PersistentRuntime } from './runtime';
+import type { IntelligenceService } from './services/intelligenceService';
+import type { FeedbackService } from './services/feedbackService';
+import type { PreferenceService } from './services/preferenceService';
+import type { CommandState, LegacyCommand } from './state/commands';
+import type { SnapshotState } from './state/snapshots';
+import type { AuditEntry, DailyBriefRepository, SnapshotRepository, ValidationResult } from '../../server_intelligence';
+
+export type ApplicationLogger = Pick<Console, 'error' | 'warn' | 'log'>;
+
+export type RuntimeTruth = {
+  persistenceStatus(): { restartPersistenceVerified: boolean } & Record<string, unknown>;
+  isolateLiveRecords<T>(records: T[]): { ok: true; records: T[] } | { ok: false; reason: string };
+};
+
+export type FileSystemAdapter = {
+  exists(path: string): boolean;
+  writeUtf8(path: string, content: string): void;
+};
+
+export type PathAdapter = { join(...parts: string[]): string };
+
+export type Clock = { now(): Date };
+
+export type IdentifierGenerator = { next(prefix: string): string };
+
+export type HashUtility = { sha256(value: string): string };
+
+export type CommandTools = {
+  validate(input: Record<string, unknown>): ValidationResult;
+  confirmationPhrase(input: { action: string; payload: unknown }): string;
+  appendAudit(entry: Omit<AuditEntry, 'auditId' | 'timestamp'>): AuditEntry;
+};
+
+export type SnapshotDependencies = {
+  state: SnapshotState;
+  repository: SnapshotRepository;
+  fileSystem: FileSystemAdapter;
+  paths: PathAdapter;
+  clock: Clock;
+  identifiers: IdentifierGenerator;
+  hashes: HashUtility;
+};
+
+export type ApplicationDependencies = {
+  persistentRuntime: PersistentRuntime;
+  authVerifier: AuthVerifier;
+  intelligence: IntelligenceService;
+  feedback: FeedbackService;
+  preferences: PreferenceService;
+  commands: { state: CommandState; tools: CommandTools };
+  dailyBriefs: { repository: DailyBriefRepository };
+  snapshots: SnapshotDependencies;
+  connections: ConnectionsState;
+  runtimeTruth: RuntimeTruth;
+  externalFetch: typeof fetch;
+  geminiClient: GoogleGenAI | null | undefined;
+  getExpectedWorkspaceEmail(): string;
+  logger: ApplicationLogger;
+  dispose(): Promise<void>;
+};
+
+export function assertApplicationDependencies(dependencies: ApplicationDependencies): void {
+  if (dependencies.authVerifier !== dependencies.persistentRuntime.authVerifier) {
+    throw new Error('ApplicationDependencies authVerifier must be the PersistentRuntime verifier.');
+  }
+  if (!dependencies.persistentRuntime.context.workspaceAccount) {
+    throw new Error('ApplicationDependencies requires a server workspace account.');
+  }
+}

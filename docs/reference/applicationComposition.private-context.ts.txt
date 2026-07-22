@@ -1,0 +1,87 @@
+import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
+import { getRuntimePersistenceStatus, isolateLiveRecords } from '../../lib/runtimeTruth';
+import {
+  appendAuditEntry,
+  dailyBriefRepositoryInstance,
+  generateConfirmationPhrase,
+  snapshotRepository,
+  validateCommandEnvelope,
+} from '../../../server_intelligence';
+import type { ApplicationDependencies } from '../applicationDependencies';
+import { createConnectionsState } from '../routes/connections';
+import { createPersistentRuntime, type PersistentRuntime } from '../runtime';
+import { IntelligenceService } from '../services/intelligenceService';
+import { FeedbackService } from '../services/feedbackService';
+import { PreferenceService } from '../services/preferenceService';
+import { createCommandState } from '../state/commands';
+import { createSnapshotState } from '../state/snapshots';
+
+export type ApplicationCompositionOverrides = {
+  externalFetch?: typeof fetch;
+  geminiClient?: ApplicationDependencies['geminiClient'];
+  logger?: ApplicationDependencies['logger'];
+  getExpectedWorkspaceEmail?: ApplicationDependencies['getExpectedWorkspaceEmail'];
+};
+
+export function composeApplicationDependencies(
+  persistentRuntime: PersistentRuntime,
+  overrides: ApplicationCompositionOverrides = {},
+): ApplicationDependencies {
+  const intelligence = new IntelligenceService(persistentRuntime.repositories.intelligence);
+  const feedback = new FeedbackService({
+    intelligence: persistentRuntime.repositories.intelligence,
+    feedback: persistentRuntime.repositories.feedback,
+    preferences: persistentRuntime.repositories.preferences,
+  });
+  const preferences = new PreferenceService(persistentRuntime.repositories.preferences);
+  let disposed = false;
+
+  return {
+    persistentRuntime,
+    authVerifier: persistentRuntime.authVerifier,
+    intelligence,
+    feedback,
+    preferences,
+    commands: {
+      state: createCommandState(),
+      tools: {
+        validate: validateCommandEnvelope,
+        confirmationPhrase: generateConfirmationPhrase,
+        appendAudit: appendAuditEntry,
+      },
+    },
+    dailyBriefs: { repository: dailyBriefRepositoryInstance },
+    snapshots: {
+      state: createSnapshotState(),
+      repository: snapshotRepository,
+      fileSystem: {
+        exists: fs.existsSync,
+        writeUtf8: (filePath, content) => fs.writeFileSync(filePath, content, 'utf8'),
+      },
+      paths: { join: path.join },
+      clock: { now: () => new Date() },
+      identifiers: { next: (prefix) => `${prefix}-${Date.now()}` },
+      hashes: { sha256: (value) => crypto.createHash('sha256').update(value).digest('hex') },
+    },
+    connections: createConnectionsState(),
+    runtimeTruth: {
+      persistenceStatus: getRuntimePersistenceStatus,
+      isolateLiveRecords,
+    },
+    externalFetch: overrides.externalFetch ?? fetch,
+    geminiClient: overrides.geminiClient,
+    getExpectedWorkspaceEmail: overrides.getExpectedWorkspaceEmail ?? (() => process.env.EXPECTED_WORKSPACE_EMAIL || 'workspace@example.invalid'),
+    logger: overrides.logger ?? console,
+    async dispose() {
+      if (disposed) return;
+      disposed = true;
+      await persistentRuntime.dispose();
+    },
+  };
+}
+
+export function createProductionApplicationDependencies(): ApplicationDependencies {
+  return composeApplicationDependencies(createPersistentRuntime());
+}

@@ -1,0 +1,10 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // The Command/Audit runtime uses Firebase Admin. Browser clients have no
+    // access to this sanitized emulator dataset.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
