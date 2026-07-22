@@ -1,0 +1,174 @@
+{
+  "privateBaselineSha": "d9f6b161aa6b67167bacd6507d63a907e06732c0",
+  "generationTimestamp": "2026-07-23T00:00:00.000Z",
+  "selfReferencePolicy": "manifest excluded from its own file list",
+  "totalFiles": 23,
+  "totalBytes": 147458,
+  "excludedCategories": [
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    "caches",
+    "logs",
+    ".git",
+    ".env",
+    "datasets",
+    "credentials"
+  ],
+  "validation": {
+    "install": "passed",
+    "tests": "1 passed",
+    "lint": "passed",
+    "build": "passed"
+  },
+  "dependencyAudit": {
+    "moderateCount": 6,
+    "deprecationNotices": true,
+    "automaticFixApplied": false
+  },
+  "securityScan": {
+    "unresolvedSecrets": 0,
+    "unresolvedPrivateReferences": 0
+  },
+  "files": [
+    {
+      "relativePath": "COMMAND_AUDIT_CONTRACT.md",
+      "sizeBytes": 496,
+      "sha256": "646ed0d70113506fd3fa6f95db66df6f9676df270e092ec73c42b3ba6e713721",
+      "category": "documentation"
+    },
+    {
+      "relativePath": "GG_PRIMARY_IMPLEMENTATION_TASK.md",
+      "sizeBytes": 633,
+      "sha256": "e357d52e80d235ada0239a4fd2979582c116f4efdda5ed1a3b89b48a8d1ef2af",
+      "category": "documentation"
+    },
+    {
+      "relativePath": "GG_SANDBOX_BASELINE.md",
+      "sizeBytes": 398,
+      "sha256": "1f560209bbd5c113671161613242c0710259661a1d402153478096149fd9690a",
+      "category": "documentation"
+    },
+    {
+      "relativePath": ".gitignore",
+      "sizeBytes": 38,
+      "sha256": "a98486a0709b7b7ae3901e4639f9888919e4dde8ecd7401a81843d0f6ae40a21",
+      "category": "configuration"
+    },
+    {
+      "relativePath": "package.json",
+      "sizeBytes": 308,
+      "sha256": "5d4f749dd69b1d022002536f98aa4e0470cdcc6510031abde465255c24c2c487",
+      "category": "configuration"
+    },
+    {
+      "relativePath": "package-lock.json",
+      "sizeBytes": 115193,
+      "sha256": "bd8272b2e93dc90f7e651fa852263c125d5ebaeffdf368a4ea680c0fb0a99e2e",
+      "category": "dependency-lockfile"
+    },
+    {
+      "relativePath": "PUBLIC_SANDBOX_SECURITY_REPORT.md",
+      "sizeBytes": 606,
+      "sha256": "c0d71bceeedba59331fc6ca8a9646b412007749ec492fd6852b2ee1a2336ba19",
+      "category": "documentation"
+    },
+    {
+      "relativePath": "README.md",
+      "sizeBytes": 370,
+      "sha256": "cc6afc5bf89f815c3174653209534854dd2ccdb010110c3161feb0e7fe1fd579",
+      "category": "documentation"
+    },
+    {
+      "relativePath": "SANDBOX_LIMITATIONS.md",
+      "sizeBytes": 294,
+      "sha256": "9d0eb1620130bcef670e4e2742b53a4fb4b3ef31545e6beec660d92590162f82",
+      "category": "documentation"
+    },
+    {
+      "relativePath": "SANITIZATION_REPORT.md",
+      "sizeBytes": 205,
+      "sha256": "ad74a05660d49ca504ac5711472f1fd10d48dfa81fe6fc9617f5292a7fe95b0b",
+      "category": "documentation"
+    },
+    {
+      "relativePath": "src/server/audit/inMemoryAuditRepository.ts",
+      "sizeBytes": 1652,
+      "sha256": "6d35fb481d84647a8419882e33d2f2e37fc2b8a60a7b29ad2426a594307e3ab1",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/audit/repository.ts",
+      "sizeBytes": 459,
+      "sha256": "2657e99a1b1b62f4ed3e1c85ffc1cd7244177472dab738c2584bd32c88a2f9fd",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/commands/errors.ts",
+      "sizeBytes": 317,
+      "sha256": "74635a3d3d3c694ccac9bbcd327939538ce5969036f2a67a05cc6c76175a3548",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/commands/inMemoryCommandRepository.ts",
+      "sizeBytes": 3213,
+      "sha256": "e4453f62e4bee20a775a8fa7b5ff5c9c17fd811ba22dc41a0821ab2ba802bd5e",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/commands/inMemoryCommandTransactions.ts",
+      "sizeBytes": 4578,
+      "sha256": "bceeda46d38b7e1439aa893ef6357e08d7e2c7e799d244a51b8fbeb3ed1b660f",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/commands/repository.ts",
+      "sizeBytes": 648,
+      "sha256": "a81eeb0d72efcfa315938230a846e1b4f917a3ce686f93251f3e189632b3f4a1",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/commands/service.ts",
+      "sizeBytes": 4687,
+      "sha256": "cd8f400d67314385daf9d43bb56d78af2047bb6c5f438435d1ce894d7a72e190",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/commands/transactions.ts",
+      "sizeBytes": 2361,
+      "sha256": "a5a997c10334dfa2d5cfb5264f512a48e4578fc51695a676c897bcdf9c82a131",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/domain/commandAudit.ts",
+      "sizeBytes": 2630,
+      "sha256": "7f5c469683835f2bad3b114d6fa83dc175079ef5bb49ce5b2b55eba2f517265b",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/firestore/commandAuditPaths.ts",
+      "sizeBytes": 1256,
+      "sha256": "b5ebfad492ed54441b995cd6dc4356c130a26dfd8fa9a420b85a096fdd156c99",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "src/server/firestore/commandAuditSerialization.ts",
+      "sizeBytes": 4677,
+      "sha256": "5da6dcb733de0146758ab9f6622de619bbf9e441b30eecfecdc20eee8c10ee06",
+      "category": "copied-and-sanitized"
+    },
+    {
+      "relativePath": "tests/baseline.test.ts",
+      "sizeBytes": 2278,
+      "sha256": "dcf464c4b0011c3c3c092157d57e96219ab23b7d4663f047cf6ca58b14e8a94a",
+      "category": "baseline-test"
+    },
+    {
+      "relativePath": "tsconfig.json",
+      "sizeBytes": 161,
+      "sha256": "d75d04d333018a4c9369ad28f105d3f3478fc5a3b040ae803a2bf09b28476ce5",
+      "category": "configuration"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { InMemoryAuditRepository } from '../src/server/audit/inMemoryAuditRepository';
+import { InMemoryCommandRepository } from '../src/server/commands/inMemoryCommandRepository';
+import { InMemoryCommandTransactions } from '../src/server/commands/inMemoryCommandTransactions';
+import { CommandService } from '../src/server/commands/service';
+import { commandAuditPaths, idempotencyKeyHash } from '../src/server/firestore/commandAuditPaths';
+import { deserializeIdempotencyClaim, deserializeStoredAuditEvent, deserializeStoredCommand, serializeIdempotencyClaim, serializeStoredAuditEvent, serializeStoredCommand } from '../src/server/firestore/commandAuditSerialization';
+const partition={environment:'development' as const,workspaceAccount:'workspace@example.invalid',workspaceMode:'Demo' as const};
+const command={commandId:'cmd-1',schemaVersion:'1',requestedAt:'2026-01-01T00:00:00.000Z',requestedBy:'owner@example.invalid',requestedByUid:'owner',originatingAgent:'test',domain:'Portfolio',action:'add_watchlist_item',idempotencyKey:'key',payload:{},partition,status:'Draft' as const,riskLevel:'LOW' as const,approvalRequired:false,validationErrors:[],auditLog:[],proposedChange:{hash:'a'.repeat(64)}};
+const audit={auditId:'audit-1',occurredAt:'2026-01-01T00:00:00.000Z',partition,commandId:'cmd-1',eventType:'COMMAND_SUBMITTED' as const,previousStatus:'None',nextStatus:'Draft',actor:'owner@example.invalid',proposedChangeHash:'a'.repeat(64),reason:'test',evidenceReferences:[]};
+test('core constructs and Packet 3A data model round trips',()=>{const commands=new InMemoryCommandRepository(),audits=new InMemoryAuditRepository();assert.ok(new CommandService(commands,new InMemoryCommandTransactions(commands,audits)));assert.notEqual(commandAuditPaths(partition).root,commandAuditPaths({...partition,workspaceMode:'Live'}).root);assert.match(idempotencyKeyHash('key'),/^[a-f0-9]{64}$/);assert.deepEqual(deserializeStoredCommand(serializeStoredCommand(command),'cmd-1'),command);assert.deepEqual(deserializeStoredAuditEvent(serializeStoredAuditEvent(audit),'audit-1'),audit);const claim=serializeIdempotencyClaim(command,audit.occurredAt);assert.deepEqual(deserializeIdempotencyClaim(claim),claim);});

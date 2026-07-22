@@ -1,0 +1,3 @@
+# Primary Implementation Task
+
+Implement the remaining Command/Audit migration: reduced composition and route harness, Firestore repositories, durable idempotency, atomic create/transition transactions, Emulator tests, sandbox wiring, and private-integration guidance. Preserve server-derived identity/partition, dry-run behavior, lifecycle quirks, bounded reads, append-only Audit, no Workspace writes, and no production Firebase. Run test/lint/build; run Emulator only if available. Return a changelog, validation report, patch, and complete changed tree. Do not stop after planning or claim GitHub push unless actually performed.
